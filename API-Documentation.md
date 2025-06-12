@@ -4,7 +4,7 @@
 The purpose of this document it to be used as a guide for our frontend team in order to access the endpoints defined in the [Backend Repository](https://github.com/101-Coconsulting/TC3005B.501-Backend) but in essence, any external tool that wishes to consume these endpoints should also reference the structure defined here.
 
 ## Routes
-The entire API is routed based on `https://localhost:3000/api/[role]/[endpoint]/[params]` if the port used for the backend was left as the default one. 
+The entire API is routed based on `https://[IP]:[PORT]/api/user/[endpoint]` if the port used for the backend was left as the default one. 
 
 >[!NOTE]
 This route is only temporary and will be changed to an ip address inside the 'Nube' network once the deployment has been made.
@@ -21,9 +21,11 @@ This route is only temporary and will be changed to an ip address inside the 'Nu
 ## Endpoints
 ### User
 - /get-user-data/:user_id:
-    - params:
+    - **Use:** Obtain a particular user's information
+    - **Method:** GET
+    - **Params:**
         - user_id
-    - response:
+    - **Response:**
         - user_id
         - user_name
         - email
@@ -33,15 +35,40 @@ This route is only temporary and will be changed to an ip address inside the 'Nu
         - costs_center
         - creation_date
         - role_name
+    - **Errors:**
+        - 400: "Invalid user ID format"
+        - 404: "No information found for the user"
+        - 500: "Internal server error"
 
 - /login
-    - request body:
+    - **Use:** Access the portal based on the account's permissions and past activity
+    - **Method:** POST
+    - **Request body:**
         - username
         - password
-    - response:
+    - **Response:**
         - token
         - role
         - username
         - user_id
         - department_id
+    - **Errors:**
+        - 401: error message
+
+- /logout
+    - **Use:** Terminate the user's session and clear authentication cookies
+    - **Method:** GET
+    - **Response:**
+        - message: "Logout successful"
+    - **Cookies Cleared:**
+        - token
+        - role
+        - username
+        - id
+        - department_id
+    - **Errors:**
+        - 500: "Internal server error"
+
+
+
 
