@@ -1,6 +1,6 @@
-# Admin Endpoints
 
-**/get-user-list**
+
+## **/get-user-list**
 * **Use:** Retrieve a complete list of all users in the system with their basic information and roles
 * **Method:** GET
 * **Params:** None
@@ -16,7 +16,7 @@
    * 404: "No users found"
    * 500: "Internal server error"
 
-**/create-multiple-users**
+## **/create-multiple-users**
 * **Use:** Create multiple users by uploading a CSV file containing user data
 * **Method:** POST
 * **Request body:**
@@ -27,7 +27,7 @@
    * 400: "No CSV file uploaded"
    * 500: "Internal server error"
 
-**/create-user**
+## **/create-user**
 * **Use:** Create a new user in the system (admin functionality)
 * **Method:** POST
 * **Request body:**
@@ -37,7 +37,7 @@
 * **Errors:**
    * 500: "Internal server error"
 
-**/update-user/:user_id**
+## **/update-user/:user_id**
 * **Use:** Update existing user data
 * **Method:** PUT
 * **Params:**
@@ -49,7 +49,7 @@
 * **Errors:**
    * 500: "Internal server error"
 
-**/deactivate-user/:user_id**
+## **/deactivate-user/:user_id**
 * **Use:** Deactivate a user account (set active status to false)
 * **Method:** PUT
 * **Params:**
