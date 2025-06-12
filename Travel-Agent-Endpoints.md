@@ -1,6 +1,6 @@
 # Travel Agent Endpoints
 
-/attend-travel-request/:request_id  
+## /attend-travel-request/:request_id  
 - **Use:** Update the status of a travel request to indicate it is being attended by the travel agency  
 - **Method:** PUT  
 - **Params:**
