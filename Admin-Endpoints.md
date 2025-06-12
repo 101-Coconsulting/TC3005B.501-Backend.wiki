@@ -19,7 +19,7 @@
 * **Method:** POST
 * **Request body:**
    * CSV file upload (multipart/form-data)
-   * Required CSV columns: `role_name`, `department_name`, `user_name`, `password`, `workstation`, `email`
+   * Required CSV columns: 'role_id', 'department_id', 'user_name', 'password', 'workstation', 'email', 'phone_number'
 * **Response:**
    * `total_records`: Number of records processed
    * `created`: Number of users successfully created
