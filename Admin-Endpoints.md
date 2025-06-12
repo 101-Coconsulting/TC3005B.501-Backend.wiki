@@ -1,7 +1,5 @@
-
-
 ## **/get-user-list**
-* **Use:** Retrieve a complete list of all users in the system with their basic information and roles
+* **Use:** Retrieve a complete list of all active users in the system with their basic information and roles
 * **Method:** GET
 * **Params:** None
 * **Response:**
@@ -21,8 +19,12 @@
 * **Method:** POST
 * **Request body:**
    * CSV file upload (multipart/form-data)
+   * Required CSV columns: `role_name`, `department_name`, `user_name`, `password`, `workstation`, `email`
 * **Response:**
-   * Result object with creation status and details
+   * `total_records`: Number of records processed
+   * `created`: Number of users successfully created
+   * `failed`: Number of failed creations
+   * `errors`: Array of error objects with `row_number` and `error` details
 * **Errors:**
    * 400: "No CSV file uploaded"
    * 500: "Internal server error"
@@ -31,10 +33,17 @@
 * **Use:** Create a new user in the system (admin functionality)
 * **Method:** POST
 * **Request body:**
-   * User data object containing user information
+   * `role_id`
+   * `department_id`
+   * `user_name`
+   * `password`
+   * `workstation`
+   * `email`
+   * `phone_number`
 * **Response:**
    * `message`: "User created successfully"
 * **Errors:**
+   * 400: Validation errors for missing or invalid fields
    * 500: "Internal server error"
 
 ## **/update-user/:user_id**
@@ -42,14 +51,22 @@
 * **Method:** PUT
 * **Params:**
    * `user_id`
-* **Request body:**
-   * User data object with fields to update
+* **Request body (optional fields):**
+   * `role_name`
+   * `department_name`
+   * `user_name`
+   * `workstation`
+   * `email`
+   * `phone_number`
 * **Response:**
-   * Updated user data result
+   * `message`: "User updated successfully" or "No changes detected, user data is up to date"
+   * `updated_fields`: Array of fields that were changed
 * **Errors:**
+   * 400: "Invalid role name provided" | "Invalid department name provided" | "Username already in use by another user" | "Email already in use by another user"
+   * 404: "No information found for the user"
    * 500: "Internal server error"
 
-## **/deactivate-user/:user_id**
+## **/delete-user/:user_id**
 * **Use:** Deactivate a user account (set active status to false)
 * **Method:** PUT
 * **Params:**
