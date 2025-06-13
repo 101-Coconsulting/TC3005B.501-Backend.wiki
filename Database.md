@@ -4,6 +4,151 @@ The database for this backend uses [MariaDB](https://mariadb.com/), an SQL
 relational database management system, and is being accessed by the backend API
 using the [node.js connector](https://mariadb.com/kb/en/about-mariadb-connector-nodejs/).
 
+## Tables
+
+### Catalogues
+
+The following tables are considered catalogues since they are independent
+from any other table and are usually required to be initialized and filled
+before any other tables can be filled. They are immutable catalogues to be
+referenced by the rest of the tables.
+
+#### Country
+
+The Country catalogue is meant to serve as a list of all of the known countries
+that a trip can take place in. Either as a destination, or as the origin for
+any trip.
+
+##### Attributes
+
+- `country_id`
+    - description: Primary Key identifier of the country.
+    - type: `int` an integer.
+- `country_name`
+    - description: Name of the country.
+    - type: `text` a chunk of text
+
+##### Diagram
+
+```mermaid
+erDiagram
+    Country {
+        int country_id PK
+        text country_name
+    }
+```
+
+#### City
+
+The City Catalogue, like the Country Catalogue, is meant to serve as a list of
+all of the known cities that a trip can take place in. Either as a destination,
+or as the origin for any trip.
+
+#### Attributes
+
+- `city_id`
+    - description: Primary Key identifier of the city.
+    - type: `int` an integer
+- `city_name`
+    - description: The name of the city
+    - type: `text` a chunk of text
+
+#### Diagram
+
+```mermaid
+erDiagram
+    City {
+        int city_id PK
+        text city_name
+    }
+```
+
+#### Receipt_Type
+
+The Receipt_Type catalogue is meant to determine the types of receipts (or
+vouchers) that an applicant can upload to validate their expenses. Basically
+categorizing the types of expenses an applicant can have during a trip.
+
+##### Attributes
+
+- `receipt_type_id`
+    - description: Primary Key identifier of the receipt type
+    - type: `int` an integer
+- `receipt_type_name`
+    - description: Name of the receipt type
+    - type: `text` a chunk of text
+
+##### Diagram
+
+```mermaid
+erDiagram
+    Receipt_Type {
+        int receipt_type_id PK
+        text receipt_type_name
+    }
+```
+
+#### Role
+
+The Role catalogue is meant to determine the roles available for users of the
+system to be assigned. These are ultimately responsible for determining their
+access to different endpoints and parts of the system.
+
+##### Attributes
+
+- `role_id`
+    - description: Primary Key identifier for the role
+    - type: `int` an integer
+- `role_name`
+    - description: The name of the role
+    - type: `text` a chunk of text
+
+##### Diagram
+
+```mermaid
+erDiagram
+    Role {
+        int role_id PK
+        text role_name
+    }
+```
+
+#### Department
+
+The Department catalogue is meant to represent the organizational department to
+which a certain user is a member of. Hence its meant to serve more of an
+organizational role to determine who is in charge of attending a certain travel
+request application.
+
+##### Attributes
+
+- `department_id`
+    - description: Primary Key identifier of the department
+    - type: `int` an integer
+- `department_name`
+    - description: Name of the department
+    - type: `text` a chunk of text
+- `costs_center`
+    - description: Cost Center related to the department, used for accounting
+        purposes
+    - type: `text` a chunk of text
+- `active`
+    - description: Represent if a department is still operational and has access to
+        the system.
+    - type: `bool` true or false
+
+##### Diagram
+
+```mermaid
+erDiagram
+    Department {
+        int department_id PK
+        text department_name
+        text costs_center
+        bool active
+    }
+```
+
 ## Entity Relationship Diagram
 
 The Entity Relationship Diagrams can be found in the corresponding
